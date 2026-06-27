@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Car Price Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🚗 Car Price Prediction</h1>
+
+    <form action="/predict" method="post">
+
+        <label>Company</label>
+        <select id="company" name="company" onchange="updateCars()" required>
+            <option value="">Select Company</option>
+
+            {% for company in companies %}
+            <option value="{{company}}">{{company}}</option>
+            {% endfor %}
+        </select>
+
+        <label>Car Name</label>
+        <select id="car" name="name" required>
+            <option value="">Select Car</option>
+        </select>
+
+        <label>Manufacturing Year</label>
+        <select name="year" required>
+            <option value="">Select Year</option>
+
+            {% for year in years %}
+            <option value="{{year}}">{{year}}</option>
+            {% endfor %}
+        </select>
+
+        <label>Kilometers Driven</label>
+        <input type="number" name="kms" placeholder="Enter KM Driven" required>
+
+        <label>Fuel Type</label>
+        <select name="fuel" required>
+            <option value="">Select Fuel Type</option>
+            <option>Petrol</option>
+            <option>Diesel</option>
+            <option>CNG</option>
+            <option>LPG</option>
+        </select>
+
+        <button type="submit">Predict Price</button>
+
+    </form>
+
+    {% if prediction %}
+    <div class="result">
+        <h2>Estimated Car Price</h2>
+        <h1>{{ prediction }}</h1>
+    </div>
+    {% endif %}
+
+</div>
+
+<script>
+
+const companyCars = {{ company_car_dict | tojson }};
+
+function updateCars() {
+
+    let company = document.getElementById("company").value;
+
+    let carDropdown = document.getElementById("car");
+
+    carDropdown.innerHTML = '<option value="">Select Car</option>';
+
+    if(company === "") return;
+
+    companyCars[company].forEach(function(car){
+
+        let option = document.createElement("option");
+
+        option.value = car;
+
+        option.text = car;
+
+        carDropdown.appendChild(option);
+
+    });
+
+}
+
+window.onload = function() {
+
+    document.getElementById("car").innerHTML =
+    '<option value="">Select Car</option>';
+
+};
+
+</script>
+
+</body>
+</html>
